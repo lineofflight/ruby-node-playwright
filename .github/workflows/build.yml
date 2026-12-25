@@ -17,6 +17,13 @@ jobs:
     # GitHub-hosted so the build doesn't load the self-hosted runners that
     # consume the image. Runners are Linux/X64, so a single linux/amd64 build.
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ruby: "4.0.10"
+            tag: "4.0"
+            latest: true
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -28,12 +35,25 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set tags
+        id: tags
+        run: |
+          {
+            echo "tags<<EOF"
+            echo "ghcr.io/lineofflight/ruby-node-playwright:${{ matrix.tag }}"
+            echo "ghcr.io/lineofflight/ruby-node-playwright:${{ matrix.ruby }}"
+            if [ "${{ matrix.latest }}" = "true" ]; then
+              echo "ghcr.io/lineofflight/ruby-node-playwright:latest"
+              echo "ghcr.io/lineofflight/ruby-node-playwright:${{ github.sha }}"
+            fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           platforms: linux/amd64
-          tags: |
-            ghcr.io/lineofflight/ruby-node-playwright:latest
-            ghcr.io/lineofflight/ruby-node-playwright:${{ github.sha }}
+          build-args: RUBY_VERSION=${{ matrix.ruby }}
+          tags: ${{ steps.tags.outputs.tags }}
