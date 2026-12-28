@@ -2,11 +2,11 @@
 
 CI base image bundling Ruby, Node, and Playwright (chromium) for the org's Ruby/Rails projects. Lets CI jobs skip the per-run `apt` install, Node setup, and Playwright browser download.
 
-Published to `ghcr.io/lineofflight/ruby-node-playwright` with Ruby-versioned tags (`:4.0`, `:4.0.10`) alongside `:latest`.
+Published to `ghcr.io/lineofflight/ruby-node-playwright` with Ruby-versioned tags (`:4.1`, `:4.1.0` and `:4.0`, `:4.0.10`) alongside `:latest`.
 
 ## What's baked
 
-- Ruby 4.0.10 (`rubylang/ruby:4.0.10-dev-noble` base)
+- Ruby 4.1.0 (`:4.1`, `:4.1.0`) or 4.0.10 (`:4.0`, `:4.0.10`), on `rubylang/ruby:<version>-dev-noble` bases
 - System packages: `libpq-dev`, `libyaml-dev`, `pkg-config`
 - Node.js 24 (current Active LTS)
 - Playwright 1.64.1 chromium + OS dependencies

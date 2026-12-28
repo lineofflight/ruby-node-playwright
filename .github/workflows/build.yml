@@ -23,6 +23,9 @@ jobs:
         include:
           - ruby: "4.0.10"
             tag: "4.0"
+            latest: false
+          - ruby: "4.1.0"
+            tag: "4.1"
             latest: true
     steps:
       - name: Checkout

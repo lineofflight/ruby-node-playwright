@@ -6,7 +6,7 @@
 # the consuming repo.
 #
 # Published to ghcr.io/lineofflight/ruby-node-playwright by .github/workflows/build.yml.
-ARG RUBY_VERSION=4.0.10
+ARG RUBY_VERSION=4.1.0
 FROM rubylang/ruby:${RUBY_VERSION}-dev-noble
 
 # System packages for building common native gems (pg, psych, ...).
